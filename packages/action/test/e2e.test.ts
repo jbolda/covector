@@ -587,6 +587,7 @@ describe("full e2e test", () => {
           cwd,
           createRelease: "true",
           draftRelease: "false",
+          prerelease: "true",
           token: "randomsequenceofcharactersforsecurity",
         };
 
@@ -621,6 +622,7 @@ describe("full e2e test", () => {
                 name: "package-one v2.3.1",
                 tag_name: "package-one-v2.3.1",
                 draft: false,
+                prerelease: true,
                 body: expect.stringContaining("## \\[2.3.1]"),
               }),
             ],
@@ -631,6 +633,7 @@ describe("full e2e test", () => {
                 name: "package-two v1.9.0",
                 tag_name: "package-two-v1.9.0",
                 draft: false,
+                prerelease: true,
                 body: expect.stringContaining("## \\[1.9.0]"),
               }),
             ],
@@ -689,6 +692,7 @@ describe("full e2e test", () => {
           cwd,
           createRelease: "true",
           draftRelease: "false",
+          prerelease: "true",
           token: "randomsequenceofcharactersforsecurity",
         };
 
@@ -797,6 +801,7 @@ describe("full e2e test", () => {
           name: "package-one v2.3.1",
           tag_name: "v2.3.1",
           draft: false,
+          prerelease: false,
           body: "## \\[2.3.1]\n\n- Added some cool things.\n\npublish\n\n",
         });
 

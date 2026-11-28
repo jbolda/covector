@@ -23,6 +23,7 @@ See the [action.yml](./action.yml) for inputs to specify or see below.
 | comment          | Opt-in to comment on PR with context when using the status command. | false    |
 | recognizeContributors | Include contributor and reviewer names within changelogs.       | false    |
 | createRelease    | Opt-in to create a release on publish                               | false    |
+| prerelease       | Mark new GitHub releases as prereleases when `createRelease` is enabled  | false    |
 | draftRelease     | When creating a release, set it as a draft.                         | false    |
 | filterPackages   | A comma separated list (no spaces) of packages to run commands on.  | false    |
 | label            | "the Github pull request label that triggers preview packages"      | false    |

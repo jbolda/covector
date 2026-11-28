@@ -161,6 +161,7 @@ export const createReleases = ({
             name: `${pipe.pkg} v${pkgFile.version}`,
             body: commandText(pipe.pkgCommandsRan),
             draft: core.getInput("draftRelease") === "true" ? true : false,
+            prerelease: core.getInput("prerelease") === "true",
             target_commitish: targetCommitish,
           })
           .then((response) => response.data),
