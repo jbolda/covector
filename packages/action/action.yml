@@ -20,6 +20,10 @@ inputs:
     description: Opt-in to create a release on publish
     required: false
     default: false
+  prerelease:
+    description: Mark new GitHub releases as prereleases when createRelease is enabled.
+    required: false
+    default: false
   draftRelease:
     description: When creating a release, set it as a draft.
     required: false
