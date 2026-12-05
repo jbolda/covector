@@ -381,3 +381,31 @@ This doesn't bump much.
     });
   });
 });
+
+describe("change file line endings", () => {
+  for (const newline of ["\n", "\r\n"]) {
+    it(`parses ${JSON.stringify(newline)} change files`, function* () {
+      const plan = yield* assemble({
+        logger,
+        files: [
+          {
+            ...filePart("line-endings.md"),
+            content: [
+              "---",
+              '"assemble1": patch',
+              "---",
+              "",
+              "First paragraph.",
+              "",
+              "Second paragraph.",
+            ].join(newline),
+          },
+        ],
+      });
+      expect(plan.changes[0].releases).toEqual({ assemble1: "patch" });
+      expect(plan.changes[0].summary).toBe(
+        ["First paragraph.", "", "Second paragraph."].join(newline),
+      );
+    });
+  }
+});

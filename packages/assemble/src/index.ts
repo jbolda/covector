@@ -34,9 +34,9 @@ export const parseChange = function* ({
   cwd?: string;
   file: LoadedFile;
 }): Operation<Change> {
-  const match = file.content.trim().match(
-    /^---\n([\s\S]*?)\n?---(\n|$)([\s\S]*)$/,
-  );
+  const match = file.content
+    .trim()
+    .match(/^---\r?\n([\s\S]*?)(?:\r?\n)?---(\r?\n|$)([\s\S]*)$/);
   let changeset: Partial<Change> = {};
 
   if (match) {
